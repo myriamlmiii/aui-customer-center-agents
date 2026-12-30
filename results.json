@@ -1,0 +1,70 @@
+{
+  "bm25": {
+    "k": 2,
+    "queries": 18,
+    "metrics": {
+      "recall": {
+        "value": 0.5,
+        "n": 12
+      },
+      "mrr": {
+        "value": 0.5,
+        "n": 12
+      },
+      "ndcg": {
+        "value": 0.5,
+        "n": 12
+      },
+      "context_precision": {
+        "value": 0.5,
+        "n": 12
+      },
+      "context_recall": {
+        "value": 0.5,
+        "n": 12
+      },
+      "route_match": {
+        "value": 0.66667,
+        "n": 18
+      },
+      "abstained": {
+        "value": 1.0,
+        "n": 6
+      }
+    }
+  },
+  "fusion": {
+    "k": 2,
+    "queries": 18,
+    "metrics": {
+      "recall": {
+        "value": 1.0,
+        "n": 12
+      },
+      "mrr": {
+        "value": 1.0,
+        "n": 12
+      },
+      "ndcg": {
+        "value": 1.0,
+        "n": 12
+      },
+      "context_precision": {
+        "value": 1.0,
+        "n": 12
+      },
+      "context_recall": {
+        "value": 1.0,
+        "n": 12
+      },
+      "route_match": {
+        "value": 1.0,
+        "n": 18
+      },
+      "abstained": {
+        "value": 1.0,
+        "n": 6
+      }
+    }
+  }
+}
