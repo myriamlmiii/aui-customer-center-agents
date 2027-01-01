@@ -2,6 +2,28 @@
 
 **20 email responses automated · 3 hours saved per day** in the original project. This public version uses fabricated requests, generates drafts only and cannot access an inbox.
 
+## Replay a duplicate delivery
+
+What happens when the same enquiry arrives twice while two people are sharing the inbox? Run this from the repository root with Python 3.10+ and SQLite.
+
+```sh
+python3 handoff.py q8 q16 q8
+python3 -m unittest discover -v
+```
+
+Three deliveries create two tickets. The queue puts **q16** first because the billing note does not cover a refund exception. The agent offers no draft. For **q8**, “fees payments” matches the tuition note. Staff see the exact sentence from source D. The second copy of q8 changes nothing.
+
+[handoff.py](handoff.py) uses a unique case ID to absorb retries. Each worker claims a ticket with a single conditional update. [The concurrency test](test_handoff.py) starts two workers on separate SQLite connections and checks that only one takes ownership.
+
+To test a restart, run the next two commands with a fresh database. The second reports zero new tickets and one duplicate.
+
+```sh
+python3 handoff.py --db queue.sqlite3 q8 q16
+python3 handoff.py --db queue.sqlite3 q8
+```
+
+The local queue stores a case ID, routing reason, source ID, status and optional worker label. Each ID refers to a fixed example in [fixture.json](fixture.json). Worker labels simulate staff actions. The demo has no authentication or send function.
+
 ## How the service works
 
 ```mermaid
